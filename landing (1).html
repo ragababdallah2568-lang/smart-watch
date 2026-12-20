@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ساعة ومنبه بيصحّيك صح</title>
+<meta name="description" content="ساعة عقارب ومنبه بأصوات متعددة، تحدي حساب للإيقاف، تركيز ومؤقت، وحساب يزامن أجهزتك. مجاني ويشتغل بدون إنترنت.">
+<meta property="og:title" content="ساعة ومنبه بيصحّيك صح">
+<meta property="og:description" content="8 أصوات + صوتك الخاص، تحدي حساب للإيقاف، عربي وإنجليزي.">
+<meta name="theme-color" content="#0e1120">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root { --bg: #0e1120; --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.14); --text: #eef1fb; --muted: #a2acc9; --a: #6f9bff; --b: #c47bff; --c: #5fe6d2; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--text); background: radial-gradient(1100px 600px at 80% -10%, rgba(196,123,255,.35), transparent 60%), radial-gradient(900px 500px at 0% 20%, rgba(111,155,255,.3), transparent 60%), var(--bg); font-family: "Segoe UI", "Noto Sans Arabic", Tahoma, system-ui, -apple-system, Roboto, sans-serif; line-height: 1.65; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: .5px; }
+  .lang { background: var(--card); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding: 36px 0 56px; }
+  h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.2; margin: 0 0 14px; background: linear-gradient(120deg, var(--a), var(--b), var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 24px; max-width: 34em; }
+  .cta { display: inline-block; text-decoration: none; color: #fff; font-weight: 800; padding: 14px 26px; border-radius: 14px; background: linear-gradient(135deg, var(--a), var(--b)); box-shadow: 0 10px 30px rgba(111,155,255,.35); transition: transform .2s; }
+  .cta:hover { transform: translateY(-2px); }
+  .cta.ghost { background: var(--card); border: 1px solid var(--line); box-shadow: none; margin-inline-start: 10px; }
+  .clockbox { display: grid; place-items: center; }
+  .clockbox svg { width: min(78vw, 360px); filter: drop-shadow(0 30px 50px rgba(0,0,0,.55)); }
+  .sec-h { text-align: center; font-size: clamp(24px, 4vw, 34px); margin: 0 0 8px; }
+  .sec-p { text-align: center; color: var(--muted); margin: 0 0 30px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; backdrop-filter: blur(8px); }
+  .card i { font-style: normal; font-size: 30px; display: block; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
+  .chips span { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+  section { padding: 34px 0; }
+  .final { text-align: center; padding: 50px 20px; border-radius: 28px; background: linear-gradient(135deg, rgba(111,155,255,.25), rgba(196,123,255,.25)); border: 1px solid var(--line); margin: 20px 0 50px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 0 40px; }
+  [data-en] { display: none; }
+  html[lang="en"] [data-ar] { display: none; }
+  html[lang="en"] [data-en] { display: revert; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; text-align: center; } .lead { margin-inline: auto; } .cta.ghost { margin: 10px 0 0; } .clockbox { order: -1; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  .sec { transform-origin: 100px 100px; animation: sweep 60s linear infinite; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🕒 <span data-ar>الساعة</span><span data-en>TIME</span></div>
+    <button class="lang" id="lang" type="button">English</button>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1><span data-ar>منبه بيصحّيك صح، مش بس شكله حلو</span><span data-en>An alarm that actually wakes you up</span></h1>
+      <p class="lead"><span data-ar>ساعة عقارب جميلة، و8 أصوات منبه، وتقدر تضيف صوتك أنت. وتحدي حساب ما توقفش المنبه غير لما تصحصح. بالعربي والإنجليزي، ويشتغل بدون إنترنت.</span><span data-en>A beautiful analog clock with 8 alarm sounds, your own sound, and a math challenge that won't let you dismiss the alarm until you're awake. Arabic and English, works offline.</span></p>
+      <a class="cta" href="index.html"><span data-ar>افتح التطبيق</span><span data-en>Open the app</span></a>
+      <a class="cta ghost" href="#features"><span data-ar>المميزات</span><span data-en>Features</span></a>
+    </div>
+    <div class="clockbox" aria-hidden="true">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Clock">
+        <defs>
+          <radialGradient id="f" cx="40%" cy="30%"><stop offset="0" stop-color="#2a3366"/><stop offset="1" stop-color="#0d1128"/></radialGradient>
+          <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f9bff"/><stop offset=".5" stop-color="#ff7ad1"/><stop offset="1" stop-color="#36e0cf"/></linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="94" fill="url(#f)" stroke="url(#r)" stroke-width="4"/>
+        <g stroke="#566086" stroke-width="1.2" id="ticks"></g>
+        <g stroke="#eef1fb" stroke-width="3" stroke-linecap="round"><line x1="100" y1="12" x2="100" y2="24"/><line x1="188" y1="100" x2="176" y2="100"/><line x1="100" y1="188" x2="100" y2="176"/><line x1="12" y1="100" x2="24" y2="100"/></g>
+        <text x="100" y="128" text-anchor="middle" fill="#a2acc9" font-size="11" font-weight="700" letter-spacing="2">07:00</text>
+        <line x1="100" y1="100" x2="100" y2="56" stroke="#eef1fb" stroke-width="5" stroke-linecap="round" transform="rotate(210 100 100)"/>
+        <line x1="100" y1="100" x2="100" y2="34" stroke="#6aa8ff" stroke-width="3.5" stroke-linecap="round" transform="rotate(0 100 100)"/>
+        <g class="sec"><line x1="100" y1="112" x2="100" y2="26" stroke="#ff6b7a" stroke-width="1.8" stroke-linecap="round"/></g>
+        <circle cx="100" cy="100" r="5" fill="#ff6b7a"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2 class="sec-h"><span data-ar>ليه مختلف؟</span><span data-en>Why it's different</span></h2>
+    <p class="sec-p"><span data-ar>حاجات صغيرة بتفرق في أول 5 دقايق من يومك</span><span data-en>Small things that matter in the first 5 minutes of your day</span></p>
+    <div class="grid">
+      <div class="card"><i>🎵</i><h3><span data-ar>8 أصوات + صوتك</span><span data-en>8 sounds + your own</span></h3><p><span data-ar>شروق، أجراس، ماريمبا، هادئ، سارينة للنوم الثقيل. وارفع أي ملف صوت تحبه (الأذان مثلاً).</span><span data-en>Sunrise, bells, marimba, zen, a siren for heavy sleepers. Upload any sound you love.</span></p></div>
+      <div class="card"><i>🧠</i><h3><span data-ar>تحدي الحساب</span><span data-en>Math challenge</span></h3><p><span data-ar>حل مسألة بسيطة عشان توقف المنبه. مفيش رجوع للنوم.</span><span data-en>Solve a quick sum to dismiss the alarm. No going back to sleep.</span></p></div>
+      <div class="card"><i>⏰</i><h3><span data-ar>منبه مضبوط فعلاً</span><span data-en>Reliable alarms</span></h3><p><span data-ar>أيام تكرار، أسماء، غفوة، وصوت يعلى تدريجياً. حتى لو الصفحة نامت دقيقة، المنبه مش بيضيع.</span><span data-en>Repeat days, labels, snooze and a gradual volume. Even if the tab sleeps, the alarm isn't lost.</span></p></div>
+      <div class="card"><i>🌍</i><h3><span data-ar>عربي وإنجليزي</span><span data-en>Arabic &amp; English</span></h3><p><span data-ar>واجهة كاملة من اليمين لليسار، وبتفتح بلغة جهازك.</span><span data-en>A full right-to-left interface that opens in your device's language.</span></p></div>
+      <div class="card"><i>🔄</i><h3><span data-ar>حساب ومزامنة</span><span data-en>Account &amp; sync</span></h3><p><span data-ar>سجّل حساب وكل منبهاتك وإحصائياتك على موبايلك ولابتوبك.</span><span data-en>Create an account and keep alarms and stats on your phone and laptop.</span></p></div>
+      <div class="card"><i>🎯</i><h3><span data-ar>تركيز وأوسمة</span><span data-en>Focus &amp; badges</span></h3><p><span data-ar>جلسات تركيز، إحصائيات الأسبوع، وأوسمة زي "الطائر المبكر".</span><span data-en>Focus sessions, weekly stats and badges like "Early Bird".</span></p></div>
+    </div>
+    <div class="chips"><span data-ar>⏳ مؤقت</span><span data-ar>⏱️ ساعة إيقاف</span><span data-ar>🌍 ساعات العالم</span><span data-ar>🌧️ أصوات أجواء</span><span data-ar>🌙 وضع داكن</span><span data-ar>📲 يتثبّت كتطبيق</span>
+      <span data-en>⏳ Timer</span><span data-en>⏱️ Stopwatch</span><span data-en>🌍 World clocks</span><span data-en>🌧️ Ambient sounds</span><span data-en>🌙 Dark mode</span><span data-en>📲 Installs as an app</span></div>
+  </section>
+
+  <div class="final">
+    <h2 class="sec-h"><span data-ar>جرّبه الصبح بكرة</span><span data-en>Try it tomorrow morning</span></h2>
+    <p class="sec-p"><span data-ar>من غير تسجيل، من غير إعلانات. افتحه واضبط منبه في 10 ثواني.</span><span data-en>No sign-up, no ads. Open it and set an alarm in 10 seconds.</span></p>
+    <a class="cta" href="index.html"><span data-ar>افتح التطبيق</span><span data-en>Open the app</span></a>
+  </div>
+  <footer>© <span id="y"></span> · <span data-ar>صُنع بحب</span><span data-en>Made with care</span></footer>
+</div>
+<script>
+  (function () {
+    var t = document.getElementById('ticks'), s = '';
+    for (var i = 0; i < 60; i++) { if (i % 5) { var a = i * Math.PI / 30, c = Math.cos(a), n = Math.sin(a); s += '<line x1="' + (100 + 86 * n).toFixed(1) + '" y1="' + (100 - 86 * c).toFixed(1) + '" x2="' + (100 + 90 * n).toFixed(1) + '" y2="' + (100 - 90 * c).toFixed(1) + '"/>'; } }
+    t.innerHTML = s;
+    document.getElementById('y').textContent = new Date().getFullYear();
+    var h = document.documentElement, b = document.getElementById('lang');
+    function set(l) { h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr'; b.textContent = l === 'ar' ? 'English' : 'العربية'; document.title = l === 'ar' ? 'ساعة ومنبه بيصحّيك صح' : 'TIME: an alarm that actually wakes you up'; try { localStorage.setItem('lp-lang', l); } catch (e) {} }
+    var saved = null; try { saved = localStorage.getItem('lp-lang'); } catch (e) {}
+    set(saved || (/^ar/i.test(navigator.language || '') ? 'ar' : 'en'));
+    b.addEventListener('click', function () { set(h.lang === 'ar' ? 'en' : 'ar'); });
+  })();
+</script>
+</body>
+</html>
